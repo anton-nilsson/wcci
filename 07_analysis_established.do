@@ -187,7 +187,7 @@ foreach sex in males females{
 	export(Results\agespan_`sex'_established_weight.xls, sheet(agespan3) modify)
 }
 
-* Unadjusted results:
+* Unadjusted main results:
 
 foreach sex in males females{
 	use `sex'3_lmm_bl.dta
@@ -260,96 +260,6 @@ foreach sex in males females{
 	title(Life span weight trajectories in quintiles and outcomes)		///
 	export(Results\lifespan_`sex'_established_weight_unadj.xls, sheet(lifespan_q) modify)
 
-	**Agespan analysis
-	
-	*Slope 1:
-	estimates clear
-	foreach name of local varlist_`sex'{
-		
-		if "`name'"!="pm_breast_cancer" & "`name'"!="cancer_detail_cat41" {
-			stset dox, enter(fu_start1_58) failure(`name') origin(dob) scale(365.25)
-		}
-		
-		if "`name'"=="pm_breast_cancer"{
-			stset dox, enter(fu_start1_postmen_breast) failure(`name') origin(dob) scale(365.25)
-		}
-		
-		if "`name'"=="cancer_detail_cat41"{
-			stset dox, enter(fu_start1_93) failure(`name') origin(dob) scale(365.25)
-		}
-
-		stcox weight_slope_1_05kg, strata(bcohort)
-		estimates store `name'
-	}
-	*Estimation table 
-	etable, est("`varlist_`sex''") varlabel /// 
-	column(estimates) 														///
-	cstat(_r_b, nformat(%3.2f)) 										/// 
-	cstat(_r_ci, cidelimiter("-") sformat("(%s)") nformat(%3.2f)) 		/// 
-	cstat(_r_p, nformat(%5.3f))									 		/// 
-	mstat(N_sub, nformat(%9.0fc) label("No. of participants")) 			/// 
-	mstat(N_fail, nformat(%9.0fc) label("No. of events")) 				/// 
-	title(Age span slopes and outcomes)									///
-	export(Results\agespan_`sex'_established_weight_unadj.xls, sheet(agespan1) modify)
-	
-	*Slope 2:
-	estimates clear
-	foreach name of local varlist_`sex'{
-		
-		if "`name'"!="pm_breast_cancer" & "`name'"!="cancer_detail_cat41" {
-			stset dox, enter(fu_start1_58) failure(`name') origin(dob) scale(365.25)
-		}
-		
-		if "`name'"=="pm_breast_cancer"{
-			stset dox, enter(fu_start1_postmen_breast) failure(`name') origin(dob) scale(365.25)
-		}
-		
-		if "`name'"=="cancer_detail_cat41"{
-			stset dox, enter(fu_start1_93) failure(`name') origin(dob) scale(365.25)
-		}
-
-		stcox weight_slope_1_05kg, strata(bcohort)
-		estimates store `name'
-	}
-	*Estimation table 
-	etable, est("`varlist_`sex''") varlabel /// 
-	column(estimates) 														///
-	cstat(_r_b, nformat(%3.2f)) 										/// 
-	cstat(_r_ci, cidelimiter("-") sformat("(%s)") nformat(%3.2f)) 		/// 
-	mstat(N_sub, nformat(%9.0fc) label("No. of participants")) 			/// 
-	mstat(N_fail, nformat(%9.0fc) label("No. of events")) 				/// 
-	title(Age span slopes and outcomes)									///
-	export(Results\agespan_`sex'_established_weight_unadj.xls, sheet(agespan2) modify)
-	
-	*Slope 3:
-	estimates clear
-	foreach name of local varlist_`sex'{
-		
-		if "`name'"!="pm_breast_cancer" & "`name'"!="cancer_detail_cat41" {
-			stset dox, enter(fu_start1_58) failure(`name') origin(dob) scale(365.25)
-		}
-		
-		if "`name'"=="pm_breast_cancer"{
-			stset dox, enter(fu_start1_postmen_breast) failure(`name') origin(dob) scale(365.25)
-		}
-		
-		if "`name'"=="cancer_detail_cat41"{
-			stset dox, enter(fu_start1_93) failure(`name') origin(dob) scale(365.25)
-		}
-		
-		stcox weight_slope_1_05kg, strata(bcohort)
-		estimates store `name'
-	}
-	*Estimation table 
-	etable, est("`varlist_`sex''") varlabel /// 
-	column(estimates) 														///
-	cstat(_r_b, nformat(%3.2f)) 										/// 
-	cstat(_r_ci, cidelimiter("-") sformat("(%s)") nformat(%3.2f)) 		/// 
-	cstat(_r_p, nformat(%5.3f)) 		///
-	mstat(N_sub, nformat(%9.0fc) label("No. of participants")) 			/// 
-	mstat(N_fail, nformat(%9.0fc) label("No. of events")) 				/// 
-	title(Age span slopes and outcomes)									///
-	export(Results\agespan_`sex'_established_weight_unadj.xls, sheet(agespan3) modify)
 }
 
 	
