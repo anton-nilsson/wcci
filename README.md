@@ -14,8 +14,8 @@ Access to data requires ethical approval from the Swedish Ethical Review Board a
 - `06_descriptives.do` generates descriptive statistics
 - `07_analysis_established.do` conducts the main analysis for established obesity-related cancers
 - `08_analysis_potential.do` conducts the analysis for potentially obesity-related cancers
-- `09_analysis_age17` conducts the analysis for the role of weight at age 17
-- `10_analysis_obesity_onset` conducts the analysis for the role of the age of obesity onset
+- `09_analysis_age17.do` conducts the analysis for the role of weight at age 17
+- `10_analysis_obesity_onset.do` conducts the analysis for the role of the age of obesity onset
 - `11_analysis_smoke.do` conducts the sensitivity analysis with and without smoking adjustment
 - `12_analysis_noloss.do` conducts the sensitivity analysis excluding individuals losing weight
 - `13_analysis_2obs.do` conducts the sensitivity analysis for individuals with at least two weight measurements
